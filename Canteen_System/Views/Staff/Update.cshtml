@@ -1,0 +1,39 @@
+﻿@model Canteen_System.ViewModels.StaffVM
+
+<h2>Update Staff</h2>
+
+<form asp-action="Update" method="post">
+	<input type="hidden" asp-for="StaffID" />
+	<div class="form-control">
+		<label>Name</label>
+		<input class="form-control" asp-for="StaffName" />
+	</div>
+	<div class="form-control">
+		<label>Job Title</label>
+		<input class="form-control" asp-for="JobTitle" />
+	</div>
+	<div class="form-control">
+		<label>Phone</label>
+		<input class="form-control" asp-for="Phone" />
+	</div>
+	<div class="form-control">
+		<label>Status</label>
+		<select class="form-control" asp-for="Status">
+			<option class="form-control" value="Available">Available</option>
+			<option class="form-control" value="Busy">Busy</option>
+		</select>
+	</div>
+	<div>
+		<label>Created By</label>
+		<select class="form-control" asp-for="UserId">
+			@foreach (var i in Model.Users)
+			{
+				<option class="form-control" value="@i.UserId">@i.UserName</option>
+			}
+		</select>
+	</div>
+
+	<br />
+	<button type="submit" class="btn btn-primary mb-3">Update Staff</button>
+
+</form>
